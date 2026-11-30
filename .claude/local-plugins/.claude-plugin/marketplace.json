@@ -1,7 +1,18 @@
 {
   "name": "local-looks",
-  "owner": { "name": "local" },
+  "owner": {
+    "name": "local"
+  },
   "plugins": [
-    { "name": "pastel-sticker", "source": "./plugins/pastel-sticker", "description": "Static pastel sticker-board light look" }
+    {
+      "name": "pastel-sticker",
+      "source": "./plugins/pastel-sticker",
+      "description": "Static pastel sticker-board light look"
+    },
+    {
+      "name": "clawd-paper",
+      "source": "./plugins/clawd-paper",
+      "description": "Compact frosted-glass light look with a small Clawd mascot"
+    }
   ]
 }
