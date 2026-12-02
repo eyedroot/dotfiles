@@ -10,9 +10,9 @@
       "description": "Static pastel sticker-board light look"
     },
     {
-      "name": "clawd-paper",
-      "source": "./plugins/clawd-paper",
-      "description": "Compact frosted-glass light look with a small Clawd mascot"
+      "name": "high-contrast",
+      "source": "./plugins/high-contrast",
+      "description": "Compact high-contrast light look in the Freelens High Contrasts palette"
     }
   ]
 }
