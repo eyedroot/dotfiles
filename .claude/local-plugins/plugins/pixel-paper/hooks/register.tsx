@@ -3,40 +3,40 @@ import type { Register, ThemeColor, ThemeSetArgs } from 'claude-code'
 import { makeColors } from './make-colors.js'
 
 // Light only, pixel art: stair-step corners, 2 pt pixels, hard drop shadows, a small
-// palette of cream paper, indigo ink and one blue. Body text stays sans for legibility;
-// ink on every face is above 9:1.
-// surface-0 is a darker cream than surface-1 so the sidebar and the conversation read
+// palette of mint paper, forest ink and a butter-yellow user bubble. Body text stays sans for legibility;
+// ink on every face is above 10:1; faces are tinted, not pure white, to limit glare.
+// surface-0 is a darker mint than surface-1 so the sidebar and the conversation read
 // as separate areas.
 const { theme, problems } = makeColors({
   label: 'Pixel Paper',
   only: 'light',
-  roles: { accent: '#3566c9', danger: '#b0392f', success: '#2f7a3f', warning: '#8a5a10', pro: '#6a4bb0' },
+  roles: { accent: '#1d6a47', danger: '#a8382b', success: '#2a6f2a', warning: '#7a5200', pro: '#5a3a9a' },
   light: {
     gray: {
       anchors: {
-        'surface-0': '#e9e3d3',
-        'surface-1': '#f4efe4',
-        'surface-2': '#fffdf6',
-        'text-primary': '#2b2a33',
-        'text-secondary': '#3a3944',
-        'text-muted': '#4d4c58',
+        'surface-0': '#dbe9de',
+        'surface-1': '#eef6ef',
+        'surface-2': '#f6fbf6',
+        'text-primary': '#14281d',
+        'text-secondary': '#22392c',
+        'text-muted': '#34493d',
       },
     },
   },
 })
 
-const INK: ThemeColor = '#2b2a33'
-const PAPER: ThemeColor = '#f4efe4'
-const SHADOW_COLOR: ThemeColor = '#2b2a3340'
+const INK: ThemeColor = '#14281d'
+const PAPER: ThemeColor = '#eef6ef'
+const SHADOW_COLOR: ThemeColor = '#14281d40'
 
-// A checker ground and two pixel clouds. The composer strip paints surface-1 over the
+// A mint checker ground and two pixel clouds. The composer strip paints surface-1 over the
 // scene, so the ground fades to the same color at the bottom.
 const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" shape-rendering="crispEdges">
 <defs>
 <pattern id="checker" width="32" height="32" patternUnits="userSpaceOnUse">
 <rect width="32" height="32" fill="${PAPER}"/>
-<rect width="16" height="16" fill="#eee8d9"/>
-<rect x="16" y="16" width="16" height="16" fill="#eee8d9"/>
+<rect width="16" height="16" fill="#e6f0e8"/>
+<rect x="16" y="16" width="16" height="16" fill="#e6f0e8"/>
 </pattern>
 <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0.5" stop-color="${PAPER}" stop-opacity="0"/><stop offset="0.95" stop-color="${PAPER}" stop-opacity="1"/></linearGradient>
 </defs>
@@ -44,12 +44,12 @@ const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" pr
 <g transform="translate(150 70)" fill="#ffffff">
 <rect x="16" y="0" width="48" height="16"/>
 <rect x="0" y="16" width="96" height="16"/>
-<rect x="16" y="32" width="64" height="8" fill="#e3dccb"/>
+<rect x="16" y="32" width="64" height="8" fill="#cfe0d3"/>
 </g>
 <g transform="translate(760 130)" fill="#ffffff">
 <rect x="16" y="0" width="32" height="16"/>
 <rect x="0" y="16" width="64" height="16"/>
-<rect x="8" y="32" width="48" height="8" fill="#e3dccb"/>
+<rect x="8" y="32" width="48" height="8" fill="#cfe0d3"/>
 </g>
 <rect width="1000" height="600" fill="url(#floor)"/>
 </svg>`
@@ -93,25 +93,25 @@ const look = (isPixelCorner: boolean): ThemeSetArgs => ({
     Heading: { fontFamily: ['mono'], fontWeight: 'bold', color: INK },
     UserMessage: {
       ...box,
-      backgroundColor: '#bcd4ff',
-      ...(isPixelCorner ? { fill: pane('#bcd4ff', '#e3eeff', '#8fb0ee') } : {}),
+      backgroundColor: '#fbe9a8',
+      ...(isPixelCorner ? { fill: pane('#fbe9a8', '#fff6cf', '#e3cd7c') } : {}),
     },
     AssistantMessage: {
       ...box,
-      backgroundColor: '#fffdf6',
-      ...(isPixelCorner ? { fill: pane('#fffdf6', '#ffffff', '#e3dccb') } : {}),
+      backgroundColor: '#f6fbf6',
+      ...(isPixelCorner ? { fill: pane('#f6fbf6', '#ffffff', '#d3e3d7') } : {}),
     },
     ToolUse: {
       fontFamily: ['mono'],
       color: INK,
-      backgroundColor: '#e9e2d0',
+      backgroundColor: '#d9e8dc',
       radius: 0,
       paddingX: 12,
       paddingY: 6,
       borderWidth: 2,
       borderColor: INK,
       shadow: { x: 3, y: 3, blur: 0, color: SHADOW_COLOR },
-      ...(isPixelCorner ? { fill: pane('#e9e2d0', '#f6f0e0', '#d3cab4') } : {}),
+      ...(isPixelCorner ? { fill: pane('#d9e8dc', '#e9f3ec', '#bfd3c4') } : {}),
     },
   },
 })
@@ -124,7 +124,7 @@ export const register: Register = on => {
 
     const { Svg } = $.ui.resolve(e)
 
-    return <Svg source={SCENE} alt="Cream checkerboard ground with two small pixel clouds" />
+    return <Svg source={SCENE} alt="Mint checkerboard ground with two small pixel clouds" />
   })
 
   on('session.start', async ($, e, next) => {
