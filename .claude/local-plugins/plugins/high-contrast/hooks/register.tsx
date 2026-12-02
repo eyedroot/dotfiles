@@ -33,7 +33,7 @@ const HAIRLINE = '#9b9b9b'
 // color at the bottom. The mascot sits in the upper right margin.
 const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
 <defs>
-<radialGradient id="blue"><stop offset="0" stop-color="#cfdcf5" stop-opacity="0.8"/><stop offset="1" stop-color="#cfdcf5" stop-opacity="0"/></radialGradient>
+<radialGradient id="blue"><stop offset="0" stop-color="#b5c9f0" stop-opacity="0.85"/><stop offset="1" stop-color="#b5c9f0" stop-opacity="0"/></radialGradient>
 <radialGradient id="grey"><stop offset="0" stop-color="#e2e2e2" stop-opacity="0.9"/><stop offset="1" stop-color="#e2e2e2" stop-opacity="0"/></radialGradient>
 <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0.45" stop-color="${FLOOR}" stop-opacity="0"/><stop offset="0.95" stop-color="${FLOOR}" stop-opacity="1"/></linearGradient>
 </defs>
@@ -41,7 +41,7 @@ const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" pr
 <ellipse cx="130" cy="80" rx="380" ry="240" fill="url(#blue)"/>
 <ellipse cx="880" cy="110" rx="340" ry="230" fill="url(#grey)"/>
 <rect width="1000" height="600" fill="url(#floor)"/>
-<rect width="1000" height="3" fill="${BLUE}"/>
+<rect width="1000" height="5" fill="${BLUE}"/>
 <svg x="0" y="0" width="1000" height="110" viewBox="0 0 1000 110" preserveAspectRatio="xMaxYMin meet">
 <ellipse cx="946" cy="76" rx="26" ry="4" fill="#000000" fill-opacity="0.14"/>
 <g transform="translate(922 38)">
@@ -75,12 +75,15 @@ const LOOK: ThemeSetArgs = {
   style: {
     Text: { fontFamily: ['sans'], fontSize: 15, lineHeight: 24, letterSpacing: 0.1, color: INK },
     Heading: { fontFamily: ['sans'], fontWeight: 'bold', color: INK },
-    // The person's bubble carries the theme blue on its border; the reply stays white with grey.
+    // The person's bubble is a solid theme-blue block like the selected row in Freelens;
+    // white on #0b45c0 stays above 8:1. The reply stays white with grey.
     UserMessage: {
       ...panelBase,
+      color: '#ffffff',
       borderColor: BLUE,
-      backgroundColor: '#e6edfa',
-      fill: { gradient: { angle: 165, stops: ['#eef3fcf5', '#dde7f8ec'] } },
+      backgroundColor: BLUE,
+      fill: { gradient: { angle: 165, stops: ['#0b45c0', BLUE] } },
+      shadow: { x: 0, y: 3, blur: 12, color: '#0037a64d' },
     },
     AssistantMessage: {
       ...panelBase,
@@ -89,7 +92,7 @@ const LOOK: ThemeSetArgs = {
     },
     ToolUse: {
       fontFamily: ['mono'],
-      color: INK,
+      color: BLUE,
       backgroundColor: '#ebebeb',
       borderColor: '#b7b7b7',
       borderWidth: 1,
