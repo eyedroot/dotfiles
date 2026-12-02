@@ -10,9 +10,9 @@
       "description": "Static pastel sticker-board light look"
     },
     {
-      "name": "high-contrast",
-      "source": "./plugins/high-contrast",
-      "description": "Compact high-contrast light look in the Freelens High Contrasts palette"
+      "name": "mono-glass",
+      "source": "./plugins/mono-glass",
+      "description": "Modern monochrome frosted-glass light look"
     }
   ]
 }
