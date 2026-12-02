@@ -10,9 +10,9 @@
       "description": "Static pastel sticker-board light look"
     },
     {
-      "name": "mono-glass",
-      "source": "./plugins/mono-glass",
-      "description": "Modern monochrome frosted-glass light look"
+      "name": "pixel-paper",
+      "source": "./plugins/pixel-paper",
+      "description": "Pixel art light look: stair-step corners, hard shadows, cream checker ground"
     }
   ]
 }
