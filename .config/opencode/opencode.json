@@ -79,6 +79,20 @@
       ],
       "enabled": true,
       "timeout": 30000
+    },
+    "servers": {
+      "browse": {
+        "type": "local",
+        "command": [
+          "/Users/eyedroot/.local/bin/browse",
+          "mcp"
+        ],
+        "cwd": "/Users/eyedroot",
+        "pool": true,
+        "environment": {
+          "OPENCODE_BROWSER_RUNTIME": "auto-update"
+        }
+      }
     }
   }
 }
