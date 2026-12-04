@@ -50,11 +50,11 @@ const pane = (face: ThemeColor, light: ThemeColor, dark: ThemeColor) => ({
 const box = {
   color: INK,
   radius: 0,
-  paddingX: 18,
-  paddingY: 12,
+  paddingX: 13,
+  paddingY: 7,
   borderWidth: 2,
   borderColor: INK,
-  shadow: { x: 4, y: 4, blur: 0, color: SHADOW_COLOR },
+  shadow: { x: 3, y: 3, blur: 0, color: SHADOW_COLOR },
 } as const
 
 // With isPixelCorner false the boxes are plain squares with the same outline and
@@ -64,7 +64,7 @@ const look = (isPixelCorner: boolean): ThemeSetArgs => ({
   colors: theme,
   backdrop: { color: WHITE },
   style: {
-    Text: { fontFamily: ['sans'], fontSize: 15, lineHeight: 25, letterSpacing: 0.1, color: INK },
+    Text: { fontFamily: ['sans'], fontSize: 15, lineHeight: 23, letterSpacing: 0.1, color: INK },
     Heading: { fontFamily: ['mono'], fontWeight: 'bold', color: INK },
     UserMessage: {
       ...box,
@@ -81,11 +81,11 @@ const look = (isPixelCorner: boolean): ThemeSetArgs => ({
       color: INK,
       backgroundColor: '#f1f1f1',
       radius: 0,
-      paddingX: 12,
-      paddingY: 6,
+      paddingX: 9,
+      paddingY: 3,
       borderWidth: 2,
       borderColor: INK,
-      shadow: { x: 3, y: 3, blur: 0, color: SHADOW_COLOR },
+      shadow: { x: 2, y: 2, blur: 0, color: SHADOW_COLOR },
       ...(isPixelCorner ? { fill: pane('#f1f1f1', '#fafafa', '#d9d9d9') } : {}),
     },
   },
