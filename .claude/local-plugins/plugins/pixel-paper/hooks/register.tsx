@@ -5,11 +5,11 @@ import { makeColors } from './make-colors.js'
 // Light only, pixel-art shapes on a cool neutral grey with the Claude Code clay orange as
 // the single accent, plus small pixel mascots in the margins. The ground is off-white to
 // cut glare: luminance about 0.86 against 1.00 for white, and the assistant bubble is a
-// pale yellow paper tone of about the same luminance. Body text stays above 13:1 on every
+// pale yellow paper tone of about the same luminance. Body text stays above 10:1 on every
 // surface (computed 2026-12-04). Shapes are stair-step corners at 2 pt per pixel with hard
-// drop shadows; body text stays sans. surface-0 (sidebar) is darker than surface-1
-// (conversation), as in the default look. The clay orange (#d97757) is the mascot's
-// orange, unverified against Claude Code's own source.
+// drop shadows; body text stays sans. surface-0 (sidebar) is a blue-grey about 1.4:1
+// darker than surface-1 (conversation) so the two areas read as separate. The clay
+// orange (#d97757) is the mascot's orange, unverified against Claude Code's own source.
 const CLAY = '#d97757'
 
 const { theme, problems } = makeColors({
@@ -19,12 +19,12 @@ const { theme, problems } = makeColors({
   light: {
     gray: {
       anchors: {
-        'surface-0': '#e0e2e7',
+        'surface-0': '#bccade',
         'surface-1': '#eeeff2',
         'surface-2': '#f8f8fa',
         'text-primary': '#171a21',
         'text-secondary': '#2c313c',
-        'text-muted': '#505766',
+        'text-muted': '#46505f',
       },
     },
   },
@@ -57,15 +57,20 @@ const sparkle = (x: number, y: number) => `<g fill="${CLAY}" fill-opacity="0.7">
 
 // The ground repeats surface-1 so the opaque composer strip over the lower scene shows
 // no edge. Mascots stay in the upper two thirds and in the side margins, away from the
-// words and the message box. Still, with no animation.
+// words and the message box. Most sit along the right edge because the sidebar covers
+// the left one. Still, with no animation.
 const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" shape-rendering="crispEdges">
 <rect width="1000" height="600" fill="${GROUND}"/>
 ${clawd(912, 34, 1)}
 ${sparkle(868, 40)}
+${clawd(936, 132, 0.5)}
+${clawd(920, 214, 0.8)}
+${sparkle(884, 226)}
+${clawd(931, 318, 0.6)}
+${clawd(938, 392, 0.45)}
 ${clawd(58, 52, 0.45)}
 ${clawd(44, 250, 0.7)}
 ${sparkle(104, 236)}
-${clawd(918, 330, 0.6)}
 </svg>`
 
 // A pane with stair-step corners as a nine-slice on a 16-unit grid drawn at 2 pt per
@@ -89,8 +94,8 @@ const pane = (face: ThemeColor, light: ThemeColor, dark: ThemeColor) => ({
 const box = {
   color: INK,
   radius: 0,
-  paddingX: 13,
-  paddingY: 7,
+  paddingX: 18,
+  paddingY: 11,
   borderWidth: 2,
   borderColor: INK,
   shadow: { x: 3, y: 3, blur: 0, color: SHADOW_COLOR },
@@ -103,7 +108,7 @@ const look = (isPixelCorner: boolean): ThemeSetArgs => ({
   colors: theme,
   backdrop: { scene: 'pixel-clawd', glass: false },
   style: {
-    Text: { fontFamily: ['sans'], fontSize: 15, lineHeight: 23, letterSpacing: 0.1, color: INK },
+    Text: { fontFamily: ['sans'], fontSize: 15, lineHeight: 25, letterSpacing: 0.1, color: INK },
     Heading: { fontFamily: ['mono'], fontWeight: 'bold', color: INK },
     UserMessage: {
       ...box,
@@ -120,8 +125,8 @@ const look = (isPixelCorner: boolean): ThemeSetArgs => ({
       color: INK,
       backgroundColor: '#e5e7eb',
       radius: 0,
-      paddingX: 9,
-      paddingY: 3,
+      paddingX: 12,
+      paddingY: 5,
       borderWidth: 2,
       borderColor: INK,
       shadow: { x: 2, y: 2, blur: 0, color: SHADOW_COLOR },
