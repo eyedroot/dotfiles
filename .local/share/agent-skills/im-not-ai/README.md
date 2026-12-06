@@ -8,7 +8,7 @@
 
 AI(ChatGPT · Claude · Gemini 등)가 쓴 한글 글을 **사실 · 주장 · 수치는 바꾸지 않고** 문체 · 리듬 · 표현만 자연스러운 한국어로 되돌리는 CLI 스킬입니다.
 
-번역투, 과도한 영어 인용, 기계적 병렬 ("첫째 · 둘째 · 셋째"), "결론적으로 / 시사하는 바가 크다" 같은 AI 특유 관용구, 피동태 남용, 문두 접속사 남발, 이모지·불릿 남용 등 **10대 카테고리 × 85 서브 패턴**(+검증 대기 hold 1건 포함)을 심각도(S1/S2/S3)로 분류해 스팬 단위로 탐지한 뒤, 윤문합니다. 
+번역투, 과도한 영어 인용, 기계적 병렬 ("첫째 · 둘째 · 셋째"), "결론적으로 / 시사하는 바가 크다" 같은 AI 특유 관용구, 피동태 남용, 문두 접속사 남발, 이모지·불릿 남용 등 **10대 카테고리 × 86 서브 패턴**(+검증 대기 hold 1건 포함)을 심각도(S1/S2/S3)로 분류해 스팬 단위로 탐지한 뒤, 윤문합니다. 
 
 > **v2.4 새 기능 — 어휘 레이어.** 문장 구조와 함께 **읽다가 걸리는 낱말**도 다룹니다. "이 시장을 세 가지 **렌즈**로 보면", "변화는 세 개의 **축**으로 정리된다", "대안을 **쥔** 구매자"처럼 영어를 옮기다 생긴 낱말 111개를 블라인드 평가로 골라(v2.4.6 기준 115개), 문맥에 따라 고칩니다(일괄 치환 아님). 실사용 문단에서 이런 표현이 남는 비율이 **94% → 34%**로 줄었습니다. → [v2.4 발행 노트](#v24--어휘-레이어-읽다가-걸리는-낱말-111개-2026-11)
 
@@ -58,7 +58,7 @@ gemini extensions install https://github.com/epoko77-ai/im-not-ai.git
 
 새 세션에서 `/humanize-korean`(또는 `/humanize`). 업데이트는 `gemini extensions update im-not-ai`, 제거는 `gemini extensions uninstall im-not-ai`입니다. 클론해 둔 경우 `./install.sh --gemini-only`로도 연결됩니다.
 
-> **Gemini 확장은 별도 룰북을 씁니다.** `GEMINI.md`에 패턴 47종을 내장한 독립 배포물(확장 버전 1.5.0)이라, 본체 분류 체계(85 서브 패턴)와 `route_hint` 3경로·결정적 게이트는 적용되지 않습니다. 자세한 내용: [`RELEASING.md`](RELEASING.md) · [`INSTALL.md`](INSTALL.md#gemini-cli-antigravity)
+> **Gemini 확장은 별도 룰북을 씁니다.** `GEMINI.md`에 패턴 47종을 내장한 독립 배포물(확장 버전 1.5.0)이라, 본체 분류 체계(86 서브 패턴)와 `route_hint` 3경로·결정적 게이트는 적용되지 않습니다. 자세한 내용: [`RELEASING.md`](RELEASING.md) · [`INSTALL.md`](INSTALL.md#gemini-cli-antigravity)
 
 ## 왜 한글 특화인가
 
@@ -111,12 +111,12 @@ gemini extensions install https://github.com/epoko77-ai/im-not-ai.git
 
 | 에이전트 | 경로 | 역할 |
 |---------|---|------|
-| `humanize-monolith` | 전 경로 공용 | 단일 호출 윤문 (탐지·윤문·자체검증 일괄, 도구 호출 3회 캡) |
+| `humanize-monolith` | 전 경로 공용 | 단일 호출 윤문 (탐지·윤문·자체검증 일괄, 도구 호출 기본 3회) |
 | `humanize-diagnostician` | standard·heavy | 글 전체의 지배 패턴 3~6개 진단, taxonomy ID + 처방 |
 | `humanize-finalizer` | heavy | 원문 직접 대조로 의미 보존 15항 + 자연성 판정, 국소 보정 |
 | `korean-ai-tell-taxonomist` | 별도 명령 | 분류 체계(SSOT) 관리, 신규 패턴 심사 승격 |
 
-이 외에 `agents/`에는 릴리스 회차 전용 개발 도구 5개(`translationese-research-distiller` · `korean-translation-scholar` · `taxonomy-gap-analyzer` · `post-editese-metric-engineer` · `quick-rules-integrator` — v2.0 학술 흡수 작업용, 윤문 실행과 무관)가 함께 들어 있습니다.
+릴리스 회차 전용 개발 도구 5개(`translationese-research-distiller` · `korean-translation-scholar` · `taxonomy-gap-analyzer` · `post-editese-metric-engineer` · `quick-rules-integrator` — v2.0 학술 흡수 작업용, 윤문 실행과 무관)는 `dev/agents/`에 있습니다. 플러그인 로더는 루트 `agents/*.md`만 세션에 올리므로 설치 사용자 세션에는 실리지 않고, 기여자는 `./install.sh --all-agents`로 함께 연결합니다.
 
 Claude Code는 루트 `agents/` 정의를 호출합니다. Codex는 같은 런타임 역할을 `references/roles/{diagnostician,monolith,finalizer}.md` 계약으로 실행합니다. 협업 에이전트를 사용할 수 있으면 역할별 독립 컨텍스트로 실행하고, 사용할 수 없으면 주 에이전트가 같은 계약을 순차 실행합니다.
 
@@ -137,7 +137,7 @@ Claude Code는 루트 `agents/` 정의를 호출합니다. Codex는 같은 런�
 | I | 형식명사 과다 | "것이다", "점", "수", "바", "~할 필요가 있다" |
 | J | 시각 장식 남용 | 과도한 **볼드**, "따옴표", 대시(—) 남발 |
 
-전체 85 서브 패턴(hold 1건 포함)과 처방: [`ai-tell-taxonomy.md`](skills/humanize-korean/references/ai-tell-taxonomy.md) · [`rewriting-playbook.md`](skills/humanize-korean/references/rewriting-playbook.md) · 학술 인용 외부 SSOT: [`scholarship.md`](skills/humanize-korean/references/scholarship.md) (v2.0 신규)
+전체 86 서브 패턴(hold 1건 포함)과 처방: [`ai-tell-taxonomy.md`](skills/humanize-korean/references/ai-tell-taxonomy.md) · [`rewriting-playbook.md`](skills/humanize-korean/references/rewriting-playbook.md) · 학술 인용 외부 SSOT: [`scholarship.md`](skills/humanize-korean/references/scholarship.md) (v2.0 신규)
 
 ## 심각도 & 품질 등급
 
@@ -839,6 +839,10 @@ v1.3 발행 직후, 사용자께서 직접 Gemini API 키를 제공해 회차 3 
 
 ## v1.3 — 서브 패턴 발굴 운영 체계 + 본진 신규 1건·보강 3건 (2026-04-25)
 
+> 아래 이력에 나오는 `pattern-candidates.md`, `sample-collection.md`,
+> `promotion-checklist.md`는 v1.5에서 핫패스 비용을 줄이기 위해 삭제했습니다(`69229af`).
+> 현재 패턴 후보와 승격 이력은 [taxonomy-candidates.md](skills/humanize-korean/references/taxonomy-candidates.md)에 기록합니다.
+
 **에이전트들이 실전에서 만난 미분류 의심 패턴을 단일 풀에 누적·점검·승격하는 운영 인프라**를 도입하고, 발행 전 두 회차의 파일럿(회차 1 합성 샘플 인프라 검증 + 회차 2 외부 매체 진짜 GPT 출력 분석)에서 본진 신규 1건(`C-9` 숫자 괄호 인덱싱) + 본진 보강 3건(`I-2` 결합형 · `I-3` 결말 변종 · `H-3` 메타 진입 변종)을 영구 반영하고 hold 4건을 풀에 누적했습니다. v1.1까지는 패턴 추가가 사람의 1회성 결정이었고, v1.2에서는 voice profile 권한 위계가 들어왔다면, v1.3은 **분류 체계 자체가 시간을 따라 자라나는 구조**를 만듭니다.
 
 v1.3은 v1.2와 **하위 호환**입니다 — 에이전트 입출력 변경 없음, voice profile 동작 동일. 본진 신규 1건은 v1.2 이후 멈춰 있던 패턴 발굴이 새 인프라로 깨지는지 검증하는 파일럿 결과이며, 새로 추가된 풀 적재는 부수 효과이고 적재 실패가 메인 파이프라인을 막지 않습니다.
@@ -876,6 +880,8 @@ v1.1까지의 패턴 7건 승격은 사람이 한 번에 작업한 결과였습�
 전체 v1.3 변경 이력: [`ai-tell-taxonomy.md` 버전 관리](skills/humanize-korean/references/ai-tell-taxonomy.md#버전-관리)
 
 ## v1.2 — 작가 voice profile (2026-04-25)
+
+> 아래 이력에 나오는 `author-context-schema.md`는 v1.5에서 핫패스 비용을 줄이기 위해 삭제했습니다(`69229af`).
 
 작가/책마다 고유한 voice가 일반 분류 패턴과 충돌하는 경우(예: 단단한 서술체 voice의 의도된 종결어미 반복, em-dash 리듬 장치, 책 mandate "~수 있다 사용 권장")를 위한 **opt-in 명시 주입** 메커니즘을 추가했습니다. v1.2의 모든 변경은 v1.1과 **하위 호환**입니다 — voice profile 미주입 시 v1.1과 100% 동일하게 동작합니다.
 
