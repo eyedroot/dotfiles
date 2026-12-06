@@ -61,7 +61,7 @@ Format: one line per pattern — `ID [severity] trigger → prescription`. No ex
 ## E. Rhythm and sentence-length uniformity — S2
 
 - **E-1** uniform sentence length, no 100+ character sentence → per paragraph, add 1–2 short sentences and one long sentence built by joining adjacent ones (**adding content is forbidden**)
-- **E-2** same sentence ending 4+ in a row; automatic progressive `~고 있다` → vary the endings; reduce `~고 있다` to simple tense where possible (`읽고 있다` → `읽는다`)
+- **E-2** same sentence ending 4+ in a row; automatic progressive `~고 있다` → vary the endings; reduce some `~고 있다` to simple tense only under the A-20 condition (3+ in one paragraph) (`읽고 있다` → `읽는다`) — keep isolated uses
 - **E-7** addressee honorific levels (해라/하게/하오/해요/합쇼) mixed within one document (dialogue and speech only) → hold one formality grade throughout
 
 ## F. Excess modification and redundancy — S2
@@ -79,7 +79,7 @@ Format: one line per pattern — `ID [severity] trigger → prescription`. No ex
 
 - **H-1** sentence-initial `또한/따라서/즉/나아가/아울러/게다가/더욱이` 5+ → delete most of them; let the sentences carry the flow
 - **H-3** meta lead-ins `이는 ~/이 점에서/이 관점에서/이 말은` 3+ → dissolve into the prose or delete
-- **H-4** `즉` overused → vary (`곧`, `말하자면`) or drop; at most twice per document
+- **H-4** `즉` in a non-restating slot · 3+ in one paragraph → fix only non-restating `즉`: use `그래서` only when the preceding sentence is a real cause or premise and the next is its result; otherwise drop the connective or merge sentences. 3+ in one paragraph is a review signal: remove only those whose removal keeps the meaning; keep restating `즉`. Restating `즉` stays regardless of count (human tech writing 2.1/10k chars, AI about half). When H-1 also fires, trim other connectives first
 
 ## I. Dummy and bound nouns — S2
 
