@@ -78,6 +78,7 @@
   },
   "language": "korean",
   "outputStyle": "default",
+  "autoCompactWindow": 600000,
   "sandbox": {
     "enabled": true,
     "network": {
