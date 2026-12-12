@@ -4,7 +4,7 @@
 
 LLMs write Korean that *reads* like translated English. Native speakers spot it instantly, and no amount of prompting ("write naturally in Korean") fixes it — the tells are structural, not stylistic.
 
-**im-not-ai** rewrites AI-written Korean into natural Korean **without changing a single fact** — style, rhythm and phrasing only. MIT licensed, runs as a CLI skill inside Claude Code, GitHub Copilot CLI, OpenAI Codex CLI and Gemini CLI.
+**im-not-ai** rewrites AI-written Korean into natural Korean **without changing a single fact** — style, rhythm and phrasing only. MIT licensed, runs as an agent skill inside Claude Code, GitHub Copilot CLI, OpenAI Codex CLI and Gemini CLI — and, as an uploadable ZIP, in the Claude and ChatGPT web apps.
 
 ```
 "AI 기술을 통해 효율을 높일 수 있다"      →  "AI로 효율을 높일 수 있다"
@@ -13,7 +13,16 @@ LLMs write Korean that *reads* like translated English. Native speakers spot it 
 "결론적으로, 이는 시사하는 바가 크다"      →  (deleted)
 ```
 
-> **New in v2.4 — the lexical layer.** Fixing structure is not enough: some *words* trip native readers — "이 시장을 세 가지 **렌즈**로 보면" (*lens*), "변화는 세 개의 **축**으로 정리된다" (*axis*), "대안을 **쥔**" (*hold*). 148 candidates were blind-rated by a native reader; the 111 rated awkward (115 as of v2.4.6) ship in `references/lexicon.json` with per-word *change when / keep when / how*. Only words found in the input are passed to the rewriter as an `[어휘 점검]` hint block — context decides, no blanket replacement. A deterministic step reverts sentences where the rewriter itself *introduced* such a word. On 24 real AI-written paragraphs × 2 runs, the share of flagged words surviving rewrite dropped **94% → 34%** (rated "clearly awkward": 96% → 22%) with no increase in edit volume. Details: [v2.4 release notes (Korean)](README.md#v24--어휘-레이어-읽다가-걸리는-낱말-111개-2026-11).
+> **⭐ 7,000 stars — thank you.** What started as a small experiment in making AI-written Korean read naturally got here because people used it, pushed back on it and fixed it ([`CONTRIBUTORS.md`](CONTRIBUTORS.md)). v2.5.0 marks the milestone.
+
+<p align="center">
+  <img src="assets/v2.5.0-demo.gif" alt="v2.5.0 — before/after examples" width="720"><br>
+  <a href="assets/v2.5.0-demo.mp4">Video (MP4)</a>
+</p>
+
+> **New in v2.5.0 — 68 awkward words collected from the web.** Four researchers swept 118 Korean sources (communities, social/creative platforms, hiring and editorial practitioners, expert notes and rulebooks) for expressions people call out as "AI-sounding". The 147 new candidates (none overlapping v2.4) were rated by the maintainer with example sentences and 2–3 alternatives each; the 68 rated awkward ship as `WEB-` entries, growing the lexicon from 115 to 183. What was rated awkward: Claude-style swaps to native words (까닭 for 이유, 센다 for 집계한다, ~로 읽힌다 for ~로 보인다), stray metaphors (*wheels*, *moats*, "closes on"), GPT-style coaching phrases ("방어 가능하다" — *defensible*), and flattery ("핵심을 찔렀어"). What was **not**: the most-cited web clichés ("결론적으로" in 12 sources, "혁신적" in 10), all hype words and all fiction clichés were rated fine — web citation counts, like corpus frequency, do not predict reader awkwardness. Four words (다양한, 즉, 이러한, 중요한 것은) are matched only when repeated within a sentence, since the maintainer kept a single use in their own rewrites. On 857K characters of human text the new patterns hit 65 times (7.6 per 100K chars; 53 of 68 never fire). Rewrite-level A/B for the new words is not yet measured.
+
+> **New in v2.4 — the lexical layer.** Fixing structure is not enough: some *words* trip native readers — "이 시장을 세 가지 **렌즈**로 보면" (*lens*), "변화는 세 개의 **축**으로 정리된다" (*axis*), "대안을 **쥔**" (*hold*). 148 candidates were blind-rated by a native reader; the 111 rated awkward (197 as of v2.5.2) ship in `references/lexicon.json` with per-word *change when / keep when / how*. Only words found in the input are passed to the rewriter as an `[어휘 점검]` hint block — context decides, no blanket replacement. A deterministic step reverts sentences where the rewriter itself *introduced* such a word. On 24 real AI-written paragraphs × 2 runs, the share of flagged words surviving rewrite dropped **94% → 34%** (rated "clearly awkward": 96% → 22%) with no increase in edit volume. Details: [v2.4 release notes (Korean)](README.md#v24--어휘-레이어-읽다가-걸리는-낱말-111개-2026-11).
 
 ## Documentation
 
@@ -78,6 +87,8 @@ input
 Measured: running a 10,000-character piece as 7 chunked calls cost 610K tokens; the same piece in a single call cost 134K at equal quality — reloading the rulebook per chunk eats the savings. Hence single-call-first.
 
 ## Install
+
+**No install — Claude / ChatGPT web apps**: download [**humanize-korean-skill.zip**](https://github.com/epoko77-ai/im-not-ai/releases/latest/download/humanize-korean-skill.zip) and upload it as-is (do not unzip) from the Skills menu — Claude: turn on *Code execution and file creation*, then *Customize → Skills → + → Upload a skill* (older UI: *Settings → Capabilities → Skills*; Pro/Max/Team/Enterprise); ChatGPT: *Skills → Create → Upload from your computer*. The web-app build is the single-call path: the rules and lexicon work as-is, and with code execution on it also runs the scoring, modality-restore, lexical-restore and change-rate gate scripts; the multi-call diagnose/finalize paths need Claude Code or Codex. Or just paste text at [imnotai.kr](https://imnotai.kr) (separate free web service, no login).
 
 **Claude Code** (plugin marketplace, no clone):
 
