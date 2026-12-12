@@ -236,6 +236,33 @@ class StructureCheckTests(unittest.TestCase):
         out = "## 배경\n\n본문을 다듬었다."
         self.assertEqual(checks.check_headings(orig, out), [])
 
+    def test_heading_emoji_removed_passes(self) -> None:
+        # #216: C-5 처방대로 제목 앞 이모지만 지운 윤문은 제목을 잃은 것이 아니다.
+        orig = "# 🚀 숏폼 콘텐츠, 왜 지금 주목해야 하는가?\n\n본문이다."
+        out = "# 숏폼 콘텐츠, 왜 지금 주목해야 하는가?\n\n본문을 다듬었다."
+        self.assertEqual(checks.check_headings(orig, out), [])
+
+    def test_heading_cliche_tail_removed_passes(self) -> None:
+        # #216 재현 1: 제목 끝 장르 상투구('~에 대한 고찰')만 덜어 낸 윤문은 통과.
+        orig = "# 영상 편집 워크플로우 최적화에 대한 고찰\n\n본문이다."
+        out = "# 영상 편집 워크플로우 최적화\n\n본문을 다듬었다."
+        self.assertEqual(checks.check_headings(orig, out), [])
+
+    def test_heading_cliche_rule_keeps_level_and_content(self) -> None:
+        # 수준이 바뀌거나 내용 낱말이 빠지면 여전히 FAIL — 상투구 꼬리만 면제한다.
+        orig = "## 영상 편집 워크플로우 최적화에 대한 고찰\n\n본문이다."
+        self.assertIn("heading_lost", {x.code for x in checks.check_headings(orig, "### 영상 편집 워크플로우 최적화\n\n본문이다.")})
+        self.assertIn("heading_lost", {x.code for x in checks.check_headings(orig, "## 영상 편집 최적화\n\n본문이다.")})
+        orig2 = "## 2024년 매출 분석\n\n본문이다."
+        self.assertIn("heading_lost", {x.code for x in checks.check_headings(orig2, "## 2024년 매출\n\n본문이다.")})
+
+    def test_heading_decoration_does_not_hide_lost_words(self) -> None:
+        # 장식만 빼고 비교한다 — 제목에서 수치·낱말이 빠지면 여전히 FAIL 이다.
+        orig = "## ✅ 2024년 매출 분석\n\n본문이다."
+        out = "## 매출 분석\n\n본문이다."
+        codes = {x.code for x in checks.check_headings(orig, out)}
+        self.assertIn("heading_lost", codes)
+
     def test_numbered_prose_sentence_is_not_a_heading(self) -> None:
         orig = "1. 표본은 전국에서 모집했다.\n2. 응답률은 62%였다."
         self.assertEqual(checks.extract_headings(orig), [])
@@ -245,6 +272,23 @@ class StructureCheckTests(unittest.TestCase):
 
     def test_year_paren_not_counted_as_footnote_marker(self) -> None:
         self.assertEqual(checks.extract_inline_markers("보고서(2024)에 따르면"), [])
+
+    # --- 괄호 안 소수는 각주 표시가 아니다 (#177) ---------------------------
+    # 「0.2)」의 「2)」를 각주 표시로 읽어 footnote_anchor 오탐이 났다.
+    # 문장 끝 마침표 뒤 표시(「…다.1)」)는 계속 각주 표시로 잡아야 한다.
+
+    def test_decimal_in_paren_not_counted_as_footnote_marker(self) -> None:
+        for text in ("| 5fps 최대 (겹침 0.2) |",
+                     "카메라 (4.9MP)",
+                     "오차 범위 (±1.25)",
+                     "성장률 (전년 대비 12.345)"):
+            with self.subTest(text=text):
+                self.assertEqual(checks.extract_inline_markers(text), [])
+
+    def test_marker_after_sentence_period_still_counted(self) -> None:
+        text = "매출이 증가했다.1) 비용은 3.5% 줄었다.2)"
+        self.assertEqual([n for n, _ in checks.extract_inline_markers(text)],
+                         ["1", "2"])
 
     def test_footnote_count_decrease_detected(self) -> None:
         orig = "성장률은 3.1%였다.1) 물가는 2.4% 올랐다.2)"
