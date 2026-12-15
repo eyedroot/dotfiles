@@ -1,0 +1,11 @@
+*~
+.DS_Store
+
+**/.claude/.cc-writes/
+
+**/.claude/settings.local.json
+
+# Lerd 로컬 개발 환경 파일
+.lerd.yaml
+.env.lerd_override
+.php-version

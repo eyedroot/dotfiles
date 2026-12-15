@@ -43,6 +43,7 @@ git --git-dir=$HOME/.dotfiles --work-tree=$HOME <command>
 | Automation | `~/.hammerspoon/init.lua` | Yes | global hotkeys, macOS automation |
 | Shell configs | `~/.zshrc.shared` | Yes | aliases, Starship init |
 | Git hooks | `~/.config/git/hooks/` | Yes | global hook chain; fills new worktrees with vendor, `.env` link, IDE code style. Needs `core.hooksPath` in the untracked `~/.gitconfig` |
+| Git ignore | `~/.gitignore_global` | Yes | global ignore rules for editor backups, Claude Code local files, and Lerd local files (`.lerd.yaml`, `.env.lerd_override`, `.php-version`). Needs `core.excludesfile` in the untracked `~/.gitconfig` |
 | Package lists | `~/.Brewfile` | Yes | brew formulae & casks |
 | Agent principles | `~/.agents/AGENTS.md` | Yes | shared working principles (single source) |
 | Claude Code | `~/.claude/{settings.json.dotfiles,CLAUDE.md,themes/*.json}` | Yes | model, plugins, statusLine, custom UI theme; CLAUDE.md imports `~/.agents/AGENTS.md` |
