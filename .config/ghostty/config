@@ -10,7 +10,7 @@ font-thicken = true
 adjust-cell-height = 7%
 
 # Theme
-theme = Catppuccin Mocha
+theme = Catppuccin Latte
 
 # Window settings. Equal padding on every side, the leftover space the cell
 # grid cannot fill spread evenly, and the padding painted in the nearest
@@ -29,10 +29,10 @@ window-title-font-family = "Sarasa Mono K"
 background-opacity = 0.9
 background-blur = macos-glass-regular
 unfocused-split-opacity = 1
-unfocused-split-fill = #94E2D5
+unfocused-split-fill = #179299
 
 # Split pane divider
-split-divider-color = #cba6f7
+split-divider-color = #8839ef
 
 # macOS specific
 macos-titlebar-style = native
