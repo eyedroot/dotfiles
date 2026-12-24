@@ -22,7 +22,6 @@ Personal dotfiles managed with a bare Git repository.
 - `~/.codex/skills/confluence-page-editing/` - Shared skill for editing Confluence pages through the Atlassian MCP without losing highlights, underlines, column widths, or captions (reads and writes ADF, verifies after upload). Claude Code loads it through the tracked symlink `~/.claude/skills/confluence-page-editing -> ../../.codex/skills/confluence-page-editing`; a new shared skill needs the same pair committed together
 - `~/.tmux.conf` - tmux configuration (Catppuccin Mocha theme, TPM)
 - `~/.config/intelephense/settings.json` - Intelephense PHP LSP settings
-- `~/.config/opencode/opencode.json` - opencode CLI configuration (Ollama provider)
 - `~/.config/macos/defaults.sh` - macOS system defaults (Dock, Finder, keyboard, etc.)
 - `~/.local/bin/morning-update` - Daily update routine (Homebrew, Node.js latest LTS via nvm, Codex CLI, npm globals, and other developer tools)
 - `~/.local/bin/bw-ssh-reset.sh` - Bitwarden SSH agent reset (macOS sleep/wake recovery)
