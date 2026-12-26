@@ -227,7 +227,7 @@ else
 fi
 
 if ! "$HOME/.local/bin/design-skills-install"; then
-    echo '    [!] Design skills setup incomplete. Retry with "$HOME/.local/bin/design-skills-install".' >&2
+    echo '    [!] Software and design skills setup incomplete. Retry with "$HOME/.local/bin/design-skills-install".' >&2
 fi
 
 # 5. Create secrets template if not exists

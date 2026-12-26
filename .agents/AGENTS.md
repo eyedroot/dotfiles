@@ -23,6 +23,11 @@ Shared working principles for coding agents.
 - If two fixes based on the same premise fail the same check, state and test that premise directly before trying another fix. Use the result to decide where to investigate next.
 - Refactor only behavior that a check pins down. Before changing code without tests, write tests that fix its current outputs (characterization or golden-master tests), confirm they pass on the old code, and confirm they fail when the protected behavior is removed. Rerun them after each step. If no repeatable check can cover the code, do not refactor it; report what blocks verification instead.
 
+## Desktop and Mobile Apps
+
+- Before building or reviewing a desktop or mobile app, load the installed `app-defaults` skill (`software:app-defaults` in the plugin) and follow the relevant platform guide. Include applicable defaults in new apps without waiting for individual feature requests. For existing features, stay within the requested scope. Keep reviews read-only.
+- Skip this skill for purely visual changes, standalone websites and backend work. If unavailable, follow existing product conventions and report the missing check.
+
 ## Product UI Design
 
 - Before setting up a product's design guidelines, DESIGN.md, or initial design tokens, load and follow the installed `design-init` skill.
