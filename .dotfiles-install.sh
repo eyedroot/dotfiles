@@ -226,8 +226,8 @@ else
     echo "        Install Node.js and run: npx skills add vercel-labs/skills --skill find-skills -g -y"
 fi
 
-if ! "$HOME/.local/bin/design-skills-install"; then
-    echo '    [!] Software and design skills setup incomplete. Retry with "$HOME/.local/bin/design-skills-install".' >&2
+if ! "$HOME/.local/bin/software-skills-install"; then
+    echo '    [!] Software skills setup incomplete. Retry with "$HOME/.local/bin/software-skills-install".' >&2
 fi
 
 # 5. Create secrets template if not exists

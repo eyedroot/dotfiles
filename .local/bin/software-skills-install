@@ -1,0 +1,28 @@
+#!/bin/bash
+set -euo pipefail
+
+repo="$HOME/Github/marketplace"
+url=https://github.com/eyedroot/marketplace.git
+plugin="$repo/plugins/software"
+
+if [[ ! -e "$repo" && ! -L "$repo" ]]; then
+    mkdir -p "$HOME/Github"
+    git clone "$url" "$repo"
+fi
+case "$(git -C "$repo" remote get-url origin)" in
+    "$url"|"${url%.git}"|git@github.com:eyedroot/marketplace.git|git@github.com:eyedroot/marketplace) ;;
+    *) echo "Unexpected marketplace checkout at $repo" >&2; exit 1 ;;
+esac
+
+if [[ ! -f "$plugin/link-skills.sh" ]]; then
+    echo "Update $repo on main and retry. The software installer is missing." >&2
+    exit 1
+fi
+bash "$plugin/link-skills.sh"
+
+if ! command -v npm >/dev/null || ! node -e 'process.exit(Number(process.versions.node.split(".")[0]) < 20 ? 1 : 0)'; then
+    echo "Web checks need Node.js 20+ and npm. Install them and rerun $0." >&2
+    exit 1
+fi
+cd "$plugin/skills/design-review"
+npm ci --ignore-scripts --no-audit --no-fund

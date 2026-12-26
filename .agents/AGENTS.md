@@ -30,9 +30,9 @@ Shared working principles for coding agents.
 
 ## Product UI Design
 
-- Before setting up a product's design guidelines, DESIGN.md, or initial design tokens, load and follow the installed `design-init` skill.
-- Before creating or changing a screen, UI component, layout, spacing, or typography, load and follow `design-system`. After UI changes and for visual or layout reviews (including static HTML reviews), load and follow `design-review`. Respect read-only and static-only requests.
-- Use Claude Code's Skill tool or read the corresponding SKILL.md in Codex. If a skill is unavailable, follow the project's existing UI conventions and report the missing check. Skip these skills for non-UI work.
+- Before setting up a product's design guidelines, DESIGN.md, or initial design tokens, load and follow the installed `software:design-init` skill.
+- Before creating or changing a screen, UI component, layout, spacing, or typography, load and follow `software:design-system`. After UI changes and for visual or layout reviews (including static HTML reviews), load and follow `software:design-review`. Respect read-only and static-only requests.
+- Use Claude Code's Skill tool or read the corresponding SKILL.md in Codex. For local skills listed without the software prefix, use the short name. If a skill is unavailable, follow the project's existing UI conventions and report the missing check. Skip these skills for non-UI work.
 
 ## Resource Management
 
