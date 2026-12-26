@@ -23,6 +23,12 @@ Shared working principles for coding agents.
 - If two fixes based on the same premise fail the same check, state and test that premise directly before trying another fix. Use the result to decide where to investigate next.
 - Refactor only behavior that a check pins down. Before changing code without tests, write tests that fix its current outputs (characterization or golden-master tests), confirm they pass on the old code, and confirm they fail when the protected behavior is removed. Rerun them after each step. If no repeatable check can cover the code, do not refactor it; report what blocks verification instead.
 
+## Product UI Design
+
+- Before setting up a product's design guidelines, DESIGN.md, or initial design tokens, load and follow the installed `design-init` skill.
+- Before creating or changing a screen, UI component, layout, spacing, or typography, load and follow `design-system`. After UI changes and for visual or layout reviews (including static HTML reviews), load and follow `design-review`. Respect read-only and static-only requests.
+- Use Claude Code's Skill tool or read the corresponding SKILL.md in Codex. If a skill is unavailable, follow the project's existing UI conventions and report the missing check. Skip these skills for non-UI work.
+
 ## Resource Management
 
 - Before starting or adding simulators, emulators, native builds, multiple local service stacks, or intensive parallel tests, check CPU load, memory pressure, and existing workloads. Reuse suitable instances and run only what's needed. Skip resource checks for light work unless symptoms or known load warrant them.

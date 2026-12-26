@@ -47,6 +47,21 @@ Interactive bash and zsh sessions start a background check that compares the ven
 
 Interactive bash and zsh sessions display only the flower from the Claude Code dev-dashboard mod as their startup artwork. `$HOME/.agents/shell-flower.py` reads the mod's `hooks/flower.ts` pixel data and renders it with terminal colors; it does not collect system information. Non-interactive sessions skip the artwork.
 
+## Product design skills
+
+The installer runs `$HOME/.local/bin/design-skills-install`. On an existing Mac, update the dotfiles checkout and run the helper once.
+
+```bash
+git --git-dir="$HOME/.dotfiles" --work-tree="$HOME" pull --ff-only origin main
+"$HOME/.local/bin/design-skills-install"
+```
+
+The helper clones [eyedroot/marketplace](https://github.com/eyedroot/marketplace) into `$HOME/Github/marketplace` if missing. It reuses an existing checkout without switching branches or pulling changes. To update the skills, fast-forward that checkout on main and rerun the helper. Resolve conflicting skill paths manually.
+
+Codex and Claude Code share the same three skills through links in `$HOME/.agents/skills` and `$HOME/.claude/skills`. Start a new session to load the routing rules in `$HOME/.agents/AGENTS.md`. They select `design-init` for initial guidelines, `design-system` for UI changes and `design-review` for visual checks. Skip the separate Claude plugin install to avoid duplicate entries.
+
+Web checks use Node.js 20+, npm and Google Chrome. If Node.js or npm is missing, the links still work. Install the prerequisites and rerun the helper. Verify with `node "$HOME/Github/marketplace/plugins/design/tests/check-web.test.cjs"`.
+
 ## Installation
 
 ### One-line Install

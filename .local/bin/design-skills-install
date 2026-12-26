@@ -1,0 +1,47 @@
+#!/bin/bash
+set -euo pipefail
+
+repo="$HOME/Github/marketplace"
+url=https://github.com/eyedroot/marketplace.git
+skills="$repo/plugins/design/skills"
+names=(design-init design-system design-review)
+roots=("$HOME/.agents/skills" "$HOME/.claude/skills")
+
+if [[ ! -e "$repo" && ! -L "$repo" ]]; then
+    mkdir -p "$HOME/Github"
+    git clone "$url" "$repo"
+fi
+case "$(git -C "$repo" remote get-url origin)" in
+    "$url"|"${url%.git}"|git@github.com:eyedroot/marketplace.git|git@github.com:eyedroot/marketplace) ;;
+    *) echo "Unexpected marketplace checkout at $repo" >&2; exit 1 ;;
+esac
+
+for name in "${names[@]}"; do
+    if [[ ! -f "$skills/$name/SKILL.md" ]]; then
+        echo "Missing $name. Update $repo on main and retry." >&2
+        exit 1
+    fi
+    for root in "${roots[@]}"; do
+        target="$root/$name"
+        if [[ -e "$target" || -L "$target" ]] && [[ ! "$target" -ef "$skills/$name" ]]; then
+            echo "Existing skill left untouched: $target" >&2
+            exit 1
+        fi
+    done
+done
+
+for root in "${roots[@]}"; do
+    mkdir -p "$root"
+    for name in "${names[@]}"; do
+        if [[ ! -e "$root/$name" ]]; then
+            ln -s "$skills/$name" "$root/$name"
+        fi
+    done
+done
+echo "Design skills linked for Codex and Claude Code."
+
+if ! command -v npm >/dev/null || ! node -e 'process.exit(Number(process.versions.node.split(".")[0]) < 20 ? 1 : 0)'; then
+    echo "Web checks need Node.js 20+ and npm. Install them and rerun $0." >&2
+    exit 1
+fi
+npm ci --prefix "$skills/design-review" --ignore-scripts --no-audit --no-fund
