@@ -8,6 +8,11 @@ Shared working principles for coding agents.
 - For review-only, reconcile-only, or “don't modify” requests, leave files untouched. Write to external services only when explicitly requested.
 - Finish authorized work and necessary verification without asking for the same approval twice. Ask only when a remaining choice materially changes the result or an action exceeds scope.
 
+## Personal Notes
+
+- Use Folio MCP to search, read, create, and update the user's notes. If Folio MCP is unavailable, report the connection issue and leave the vault files untouched.
+- Before editing a note, read it and pass its version with the update. If the version conflicts, read the note again before retrying.
+
 ## Accuracy and Verification
 
 - Prioritize facts and technical accuracy. Check uncertain claims against relevant local files, execution results, or authoritative documentation. Distinguish observations from inferences, state what remains unverified, and make dates and times unambiguous.
