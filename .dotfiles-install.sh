@@ -196,11 +196,11 @@ fi
 if [ -f "$HOME/.codex/config.toml.dotfiles" ]; then
     if [ ! -f "$HOME/.codex/config.toml" ]; then
         echo "    Applying Codex CLI config..."
-        mkdir -p "$HOME/.codex"
+        mkdir -p "$HOME/.codex/workspaces"
         cp "$HOME/.codex/config.toml.dotfiles" "$HOME/.codex/config.toml"
+        printf '\n[desktop]\nprojectlessWorkspaceRoot = "%s"\n' "$HOME/.codex/workspaces" >> "$HOME/.codex/config.toml"
     else
         echo "    Codex CLI config already exists. Skipping."
-        echo "        To apply dotfiles config: cp ~/.codex/config.toml.dotfiles ~/.codex/config.toml"
     fi
 fi
 
