@@ -17,7 +17,8 @@ Shared working principles for coding agents.
 
 - Prioritize facts and technical accuracy. Check uncertain claims against relevant local files, execution results, or authoritative documentation. Distinguish observations from inferences, state what remains unverified, and make dates and times unambiguous.
 - Reuse evidence and unchanged instructions. Recheck relevant sources when facts may have changed, new evidence conflicts, or accuracy materially affects the result.
-- Match tests, lint, type checks, and direct checks to the impact. For behavior changes, exercise the actual user or caller path when feasible. Prefer repeatable commands and rerun checks after changes, failures, or unresolved concerns.
+- Batch related edits and run repeatable checks scoped to their impact. Exercise changed user or caller paths when feasible. Reuse passing results while relevant code and conditions are unchanged. After a fix, rerun only failed and affected checks.
+- Reserve full regression runs for broad changes, explicit requests or required PR and release checks.
 - Derive test expectations from requirements. A test should fail when promised behavior breaks and pass after internal restructuring alone. Verify external calls and payloads when they form part of the contract.
 - Report file changes, successful configuration loading, passing tests, and observed runtime behavior separately. Compilation and agent self-reports alone do not prove behavior. State outstanding checks briefly.
 
@@ -26,7 +27,7 @@ Shared working principles for coding agents.
 - Inspect relevant files, Git state, and existing patterns first. Preserve the user's edits and choose the simplest change that delivers the requested behavior. Avoid speculative abstractions, unnecessary layers or state, and unrelated refactoring or style changes.
 - Before duplicating or extracting a domain rule, data assumption, or state-coordination rule, examine the data model, ownership, and module boundaries. Similar syntax alone does not justify an abstraction. If a structural fix exceeds scope, present the evidence and propose it.
 - If two fixes based on the same premise fail the same check, state and test that premise directly before trying another fix. Use the result to decide where to investigate next.
-- Refactor only behavior that a check pins down. Before changing code without tests, write tests that fix its current outputs (characterization or golden-master tests), confirm they pass on the old code, and confirm they fail when the protected behavior is removed. Rerun them after each step. If no repeatable check can cover the code, do not refactor it; report what blocks verification instead.
+- Before refactoring untested code, capture current behavior in tests. Confirm they pass on the original code and fail when the protected behavior is removed. Rerun relevant tests at meaningful milestones. If no repeatable check covers the behavior, skip the refactor and report the blocker.
 
 ## Desktop and Mobile Apps
 
